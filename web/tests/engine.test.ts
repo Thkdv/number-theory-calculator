@@ -125,6 +125,13 @@ describe("3–5. GCD, LCM and the Euclidean algorithm", () => {
       }
     }
   });
+  it("GCD takes a single number, and any pair of single digits", () => {
+    expect(nt.gcdMany([8n]).value).toBe(8n);
+    expect(nt.gcdMany([-12n]).answer).toBe("gcd(−12) = 12");
+    expect(() => nt.gcdMany([])).toThrow(nt.InputError);
+    for (let a = 0; a < 10; a++)
+      for (let b = 0; b < 10; b++) if (a || b) expect(nt.gcdMany([big(a), big(b)]).value).toBe(big(gcdN(a, b)));
+  });
   it("shows the Euclidean algorithm's quotients", () => {
     expect(nt.euclideanAlgorithm(414n, 662n).value).toEqual({ gcd: 2n, quotients: [1n, 1n, 1n, 2n, 41n] });
   });

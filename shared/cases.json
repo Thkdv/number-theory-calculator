@@ -458,7 +458,86 @@
       ]
     },
     "expect": {
-      "error": "Enter at least two numbers."
+      "answer": "gcd(5) = 5",
+      "detail": "5 is the largest integer that divides 5.",
+      "ok": true,
+      "steps": [
+        "Only one number"
+      ],
+      "value": "5"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "8"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(8) = 8",
+      "detail": "8 is the largest integer that divides 8.",
+      "ok": true,
+      "steps": [
+        "Only one number"
+      ],
+      "value": "8"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "-12"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(−12) = 12",
+      "detail": "12 is the largest integer that divides −12.",
+      "ok": true,
+      "steps": [
+        "Only one number"
+      ],
+      "value": "12"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "0"
+      ]
+    },
+    "expect": {
+      "error": "The GCD of zeros is undefined: enter at least one non-zero number."
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": []
+    },
+    "expect": {
+      "error": "Enter at least one number."
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "6",
+        "9"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(6, 9) = 3",
+      "detail": "3 is the largest integer that divides all of them.",
+      "ok": true,
+      "steps": [
+        "Euclidean algorithm: gcd(9, 6)",
+        "Check with prime factorization"
+      ],
+      "value": "3"
     }
   },
   {

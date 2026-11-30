@@ -90,9 +90,25 @@ def test_gcd_stops_early_at_one():
     assert "Stop early" in titles
 
 
+def test_gcd_of_one_number():
+    assert nt.gcd_many([8]).value == 8
+    assert nt.gcd_many([-12]).answer == "gcd(−12) = 12"
+    with pytest.raises(nt.InputError):
+        nt.gcd_many([0])
+    with pytest.raises(nt.InputError):
+        nt.gcd_many([])
+
+
+def test_gcd_of_single_digits():
+    for a in range(10):
+        for b in range(10):
+            if a or b:
+                assert nt.gcd_many([a, b]).value == math.gcd(a, b)
+
+
 def test_list_limits():
     with pytest.raises(nt.InputError):
-        nt.gcd_many([4])
+        nt.lcm_many([4])
     with pytest.raises(nt.InputError):
         nt.lcm_many(list(range(1, 13)))
     with pytest.raises(nt.InputError):

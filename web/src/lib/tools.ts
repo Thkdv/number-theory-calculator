@@ -91,13 +91,14 @@ export const SECTIONS: Section[] = [
         id: "gcd",
         title: "Greatest common divisor",
         about:
-          "Two or more numbers. Runs the Euclidean algorithm on two numbers at a time, then checks the answer by prime factorization.",
+          "One or more numbers. With two or more, it runs the Euclidean algorithm on two numbers at a time, then checks the answer by prime factorization.",
         fields: [{ key: "numbers", label: "Numbers, separated by commas", placeholder: "48, 180, 300", wide: true }],
         examples: [
           { label: "48, 180", values: { numbers: "48, 180" } },
           { label: "48, 180, 300", values: { numbers: "48, 180, 300" } },
           { label: "91, 287", values: { numbers: "91, 287" } },
           { label: "17, 31, 100", values: { numbers: "17, 31, 100" } },
+          { label: "8", values: { numbers: "8" } },
         ],
         solve: (v) => gcdMany(parseList(v.numbers)),
       },

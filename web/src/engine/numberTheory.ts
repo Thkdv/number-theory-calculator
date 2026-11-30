@@ -149,8 +149,8 @@ function check(n: bigint, name: string) {
     throw new InputError(`${name} is too long: use at most ${MAX_DIGITS} digits.`);
 }
 
-function checkList(nums: bigint[]) {
-  if (nums.length < 2) throw new InputError("Enter at least two numbers.");
+function checkList(nums: bigint[], least = 2) {
+  if (nums.length < least) throw new InputError(least === 1 ? "Enter at least one number." : "Enter at least two numbers.");
   if (nums.length > MAX_LIST) throw new InputError(`Enter at most ${MAX_LIST} numbers.`);
   for (const n of nums) check(n, "Each number");
 }
@@ -452,14 +452,26 @@ function factorTable(vals: bigint[]): [Map<number, number>[], Table] {
   return [facts, { head: ["Number", "Prime factorization"], rows: vals.map((v, i) => [String(v), powerForm(facts[i])]) }];
 }
 
-/** 3. GCD of two or more integers: Euclid pair by pair, checked by prime factorization. */
+/** 3. GCD of one or more integers: Euclid pair by pair, checked by prime factorization. */
 export function gcdMany(nums: bigint[]): Solution {
-  checkList(nums);
+  checkList(nums, 1);
   if (nums.every((n) => n === 0n))
     throw new InputError("The GCD of zeros is undefined: enter at least one non-zero number.");
   const label = `gcd(${nums.map(fmt).join(", ")})`;
   let vals = nums.map(abs);
   const steps: Step[] = [];
+
+  if (nums.length === 1) {
+    const [n, v] = [nums[0], vals[0]];
+    const lines: Line[] = [];
+    if (n < 0n) lines.push(say("Signs don't change divisors, so use the absolute value."), eq(`${label} = gcd(${v})`));
+    lines.push(say(`With one number, the greatest common divisor is its largest divisor: ${v} itself.`));
+    return solution(label, `${label} = ${v}`, {
+      detail: `${v} is the largest integer that divides ${fmt(n)}.`,
+      steps: [step("Only one number", lines)],
+      value: v,
+    });
+  }
 
   const simplify: Line[] = [];
   if (nums.some((n) => n < 0n)) simplify.push(say("Signs don't change divisors, so use absolute values."));

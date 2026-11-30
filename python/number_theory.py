@@ -162,9 +162,9 @@ def _check(n: int, name: str) -> None:
         raise InputError(f"{name} is too long: use at most {MAX_DIGITS} digits.")
 
 
-def _check_list(nums: list[int]) -> None:
-    if len(nums) < 2:
-        raise InputError("Enter at least two numbers.")
+def _check_list(nums: list[int], least: int = 2) -> None:
+    if len(nums) < least:
+        raise InputError("Enter at least one number." if least == 1 else "Enter at least two numbers.")
     if len(nums) > MAX_LIST:
         raise InputError(f"Enter at most {MAX_LIST} numbers.")
     for n in nums:
@@ -474,13 +474,27 @@ def _factor_table(vals: list[int]) -> tuple[list[dict[int, int]], Table]:
 
 
 def gcd_many(nums: list[int]) -> Solution:
-    """3. GCD of two or more integers: Euclid pair by pair, checked by prime factorization."""
-    _check_list(nums)
+    """3. GCD of one or more integers: Euclid pair by pair, checked by prime factorization."""
+    _check_list(nums, least=1)
     if all(n == 0 for n in nums):
         raise InputError("The GCD of zeros is undefined: enter at least one non-zero number.")
     label = f"gcd({', '.join(fmt(n) for n in nums)})"
     vals = [abs(n) for n in nums]
     steps: list[Step] = []
+
+    if len(nums) == 1:
+        n, v = nums[0], vals[0]
+        lines: list[Line] = []
+        if n < 0:
+            lines += [say("Signs don't change divisors, so use the absolute value."), eq(f"{label} = gcd({v})")]
+        lines.append(say(f"With one number, the greatest common divisor is its largest divisor: {v} itself."))
+        return Solution(
+            label,
+            f"{label} = {v}",
+            detail=f"{v} is the largest integer that divides {fmt(n)}.",
+            steps=[Step("Only one number", lines)],
+            value=v,
+        )
 
     simplify: list[Line] = []
     if any(n < 0 for n in nums):

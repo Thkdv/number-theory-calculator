@@ -9,7 +9,7 @@ complete working, the way you would write it on paper.
 |---|------|---------------|
 | 1 | Prime / Composite | Trial division by every prime up to √n |
 | 2 | Prime Factorization | Repeated division, then the answer with exponents (360 = 2³ × 3² × 5) |
-| 3 | GCD | Two or more numbers: the Euclidean algorithm pair by pair, checked by prime factorization |
+| 3 | GCD | One or more numbers: the Euclidean algorithm pair by pair, checked by prime factorization |
 | 4 | LCM | Two or more numbers: lcm(a, b) = a × b ÷ gcd(a, b) pair by pair, checked by prime factorization |
 | 5 | Euclidean Algorithm | Every division a = b · q + r for two integers, down to remainder 0 |
 | 6 | Linear Diophantine Equation | ax + by = c: whether integer solutions exist and, if so, back-substitution, one solution, and the general solution |
@@ -25,7 +25,7 @@ Links open a tool directly, for example `/#gcd`, `/#diophantine` or `/#check-dig
 - **`web/`**: the website, built with Next.js, React, TypeScript and Tailwind CSS.
   `web/src/engine/numberTheory.ts` is a line-for-line TypeScript port of the Python engine, so the site
   runs entirely in the browser as a static page on GitHub Pages. It uses BigInt, so large inputs stay exact.
-- **`shared/cases.json`**: 71 cases, each with its input and the expected answer. Both test suites
+- **`shared/cases.json`**: 76 cases, each with its input and the expected answer. Both test suites
   run all of them, so the website always gives exactly the same results as the Python version.
 
 ## Run it
@@ -50,10 +50,10 @@ npm run dev
 ```
 cd python
 pip install pytest
-python -m pytest        # 100 tests
+python -m pytest        # 107 tests
 
 cd web
-npm test                # 91 tests
+npm test                # 97 tests
 ```
 
 The tests compare every tool with brute force: primes against trial division, GCD and LCM against
