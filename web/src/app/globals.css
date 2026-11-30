@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Manual theme switching: the toggle puts .dark or .light on <html>.
+   Without an explicit class we fall back to the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --surface: #f7f7f8;
+  --border: #e4e4e7;
+  --foreground: #18181b;
+  --muted: #6b6b76;
+  --accent: #2563eb;
+  --accent-soft: #eff4ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #0b0b0d;
+    --surface: #141417;
+    --border: #27272b;
+    --foreground: #ededf0;
+    --muted: #9a9aa5;
+    --accent: #7aa2ff;
+    --accent-soft: #16182233;
+  }
+}
+
+:root.dark {
+  --background: #0b0b0d;
+  --surface: #141417;
+  --border: #27272b;
+  --foreground: #ededf0;
+  --muted: #9a9aa5;
+  --accent: #7aa2ff;
+  --accent-soft: #16182233;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Native controls (select menus, scrollbars) follow the theme too. */
+:root {
+  color-scheme: light;
+}
+:root.dark {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Colors shift when the theme changes; keep it from flashing. */
+body,
+body * {
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body * {
+    transition: none;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--background);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Anchored sections shouldn't hide under the sticky header. */
+section[id] {
+  scroll-margin-top: 5rem;
+}

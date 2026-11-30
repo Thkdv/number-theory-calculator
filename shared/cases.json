@@ -1,0 +1,1467 @@
+[
+  {
+    "tool": "prime",
+    "input": {
+      "n": "0"
+    },
+    "expect": {
+      "answer": "0 is neither prime nor composite",
+      "detail": "Only integers greater than 1 are prime or composite.",
+      "ok": true,
+      "steps": [
+        "Use the definitions"
+      ],
+      "value": {
+        "prime": null,
+        "factor": null
+      }
+    }
+  },
+  {
+    "tool": "prime",
+    "input": {
+      "n": "1"
+    },
+    "expect": {
+      "answer": "1 is neither prime nor composite",
+      "detail": "Only integers greater than 1 are prime or composite.",
+      "ok": true,
+      "steps": [
+        "Use the definitions"
+      ],
+      "value": {
+        "prime": null,
+        "factor": null
+      }
+    }
+  },
+  {
+    "tool": "prime",
+    "input": {
+      "n": "2"
+    },
+    "expect": {
+      "answer": "2 is prime",
+      "detail": "Its only positive divisors are 1 and 2.",
+      "ok": true,
+      "steps": [
+        "Find how far to test",
+        "Conclusion"
+      ],
+      "value": {
+        "prime": true,
+        "factor": null
+      }
+    }
+  },
+  {
+    "tool": "prime",
+    "input": {
+      "n": "97"
+    },
+    "expect": {
+      "answer": "97 is prime",
+      "detail": "Its only positive divisors are 1 and 97.",
+      "ok": true,
+      "steps": [
+        "Find how far to test",
+        "Divide by each prime in turn",
+        "Conclusion"
+      ],
+      "value": {
+        "prime": true,
+        "factor": null
+      }
+    }
+  },
+  {
+    "tool": "prime",
+    "input": {
+      "n": "561"
+    },
+    "expect": {
+      "answer": "561 is composite",
+      "detail": "Smallest prime factor: 3  (561 = 3 × 187)",
+      "ok": true,
+      "steps": [
+        "Find how far to test",
+        "Divide by each prime in turn",
+        "Conclusion"
+      ],
+      "value": {
+        "prime": false,
+        "factor": "3"
+      }
+    }
+  },
+  {
+    "tool": "prime",
+    "input": {
+      "n": "1000000007"
+    },
+    "expect": {
+      "answer": "1000000007 is prime",
+      "detail": "Its only positive divisors are 1 and 1000000007.",
+      "ok": true,
+      "steps": [
+        "Find how far to test",
+        "Divide by each prime in turn",
+        "Conclusion"
+      ],
+      "value": {
+        "prime": true,
+        "factor": null
+      }
+    }
+  },
+  {
+    "tool": "prime",
+    "input": {
+      "n": "999999999989"
+    },
+    "expect": {
+      "answer": "999999999989 is prime",
+      "detail": "Its only positive divisors are 1 and 999999999989.",
+      "ok": true,
+      "steps": [
+        "Find how far to test",
+        "Divide by each prime in turn",
+        "Conclusion"
+      ],
+      "value": {
+        "prime": true,
+        "factor": null
+      }
+    }
+  },
+  {
+    "tool": "prime",
+    "input": {
+      "n": "999985999949"
+    },
+    "expect": {
+      "answer": "999985999949 is composite",
+      "detail": "Smallest prime factor: 999983  (999985999949 = 999983 × 1000003)",
+      "ok": true,
+      "steps": [
+        "Find how far to test",
+        "Divide by each prime in turn",
+        "Conclusion"
+      ],
+      "value": {
+        "prime": false,
+        "factor": "999983"
+      }
+    }
+  },
+  {
+    "tool": "prime",
+    "input": {
+      "n": "1000000000001"
+    },
+    "expect": {
+      "error": "Enter a whole number from 0 to 1,000,000,000,000."
+    }
+  },
+  {
+    "tool": "factor",
+    "input": {
+      "n": "360"
+    },
+    "expect": {
+      "answer": "360 = 2³ × 3² × 5",
+      "detail": "Distinct prime factors: 2, 3, 5",
+      "ok": true,
+      "steps": [
+        "Divide by primes, smallest first",
+        "Multiply the primes back together",
+        "Group repeated primes with exponents"
+      ],
+      "value": [
+        [
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "2"
+        ],
+        [
+          "5",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "tool": "factor",
+    "input": {
+      "n": "97"
+    },
+    "expect": {
+      "answer": "97 = 97",
+      "detail": "97 is prime.",
+      "ok": true,
+      "steps": [
+        "Divide by primes, smallest first",
+        "Conclusion"
+      ],
+      "value": [
+        [
+          "97",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "tool": "factor",
+    "input": {
+      "n": "1001"
+    },
+    "expect": {
+      "answer": "1001 = 7 × 11 × 13",
+      "detail": "Distinct prime factors: 7, 11, 13",
+      "ok": true,
+      "steps": [
+        "Divide by primes, smallest first",
+        "Multiply the primes back together"
+      ],
+      "value": [
+        [
+          "7",
+          "1"
+        ],
+        [
+          "11",
+          "1"
+        ],
+        [
+          "13",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "tool": "factor",
+    "input": {
+      "n": "549755813888"
+    },
+    "expect": {
+      "answer": "549755813888 = 2³⁹",
+      "detail": "Distinct prime factors: 2",
+      "ok": true,
+      "steps": [
+        "Divide by primes, smallest first",
+        "Multiply the primes back together",
+        "Group repeated primes with exponents"
+      ],
+      "value": [
+        [
+          "2",
+          "39"
+        ]
+      ]
+    }
+  },
+  {
+    "tool": "factor",
+    "input": {
+      "n": "999985999949"
+    },
+    "expect": {
+      "answer": "999985999949 = 999983 × 1000003",
+      "detail": "Distinct prime factors: 999983, 1000003",
+      "ok": true,
+      "steps": [
+        "Divide by primes, smallest first",
+        "Multiply the primes back together"
+      ],
+      "value": [
+        [
+          "999983",
+          "1"
+        ],
+        [
+          "1000003",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "tool": "factor",
+    "input": {
+      "n": "1"
+    },
+    "expect": {
+      "error": "Enter a whole number from 2 to 1,000,000,000,000."
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "48",
+        "180"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(48, 180) = 12",
+      "detail": "12 is the largest integer that divides all of them.",
+      "ok": true,
+      "steps": [
+        "Euclidean algorithm: gcd(180, 48)",
+        "Check with prime factorization"
+      ],
+      "value": "12"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "48",
+        "180",
+        "300"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(48, 180, 300) = 12",
+      "detail": "12 is the largest integer that divides all of them.",
+      "ok": true,
+      "steps": [
+        "Work two numbers at a time",
+        "Euclidean algorithm: gcd(180, 48)",
+        "Euclidean algorithm: gcd(300, 12)",
+        "Check with prime factorization"
+      ],
+      "value": "12"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "91",
+        "287"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(91, 287) = 7",
+      "detail": "7 is the largest integer that divides all of them.",
+      "ok": true,
+      "steps": [
+        "Euclidean algorithm: gcd(287, 91)",
+        "Check with prime factorization"
+      ],
+      "value": "7"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "17",
+        "31",
+        "100"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(17, 31, 100) = 1",
+      "detail": "No integer greater than 1 divides all of them.",
+      "ok": true,
+      "steps": [
+        "Work two numbers at a time",
+        "Euclidean algorithm: gcd(31, 17)",
+        "Stop early",
+        "Check with prime factorization"
+      ],
+      "value": "1"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "-12",
+        "0",
+        "18"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(−12, 0, 18) = 6",
+      "detail": "6 is the largest integer that divides all of them.",
+      "ok": true,
+      "steps": [
+        "Simplify",
+        "Euclidean algorithm: gcd(18, 12)",
+        "Check with prime factorization"
+      ],
+      "value": "6"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "0",
+        "9"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(0, 9) = 9",
+      "detail": "",
+      "ok": true,
+      "steps": [
+        "Simplify"
+      ],
+      "value": "9"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "123456789012345678",
+        "987654321098765432"
+      ]
+    },
+    "expect": {
+      "answer": "gcd(123456789012345678, 987654321098765432) = 2",
+      "detail": "2 is the largest integer that divides all of them.",
+      "ok": true,
+      "steps": [
+        "Euclidean algorithm: gcd(987654321098765432, 123456789012345678)"
+      ],
+      "value": "2"
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "0",
+        "0"
+      ]
+    },
+    "expect": {
+      "error": "The GCD of zeros is undefined: enter at least one non-zero number."
+    }
+  },
+  {
+    "tool": "gcd",
+    "input": {
+      "numbers": [
+        "5"
+      ]
+    },
+    "expect": {
+      "error": "Enter at least two numbers."
+    }
+  },
+  {
+    "tool": "lcm",
+    "input": {
+      "numbers": [
+        "12",
+        "18"
+      ]
+    },
+    "expect": {
+      "answer": "lcm(12, 18) = 36",
+      "detail": "36 is the smallest positive integer that all of them divide.",
+      "ok": true,
+      "steps": [
+        "Use lcm(a, b) = a × b ÷ gcd(a, b)",
+        "Check with prime factorization"
+      ],
+      "value": "36"
+    }
+  },
+  {
+    "tool": "lcm",
+    "input": {
+      "numbers": [
+        "12",
+        "18",
+        "30"
+      ]
+    },
+    "expect": {
+      "answer": "lcm(12, 18, 30) = 180",
+      "detail": "180 is the smallest positive integer that all of them divide.",
+      "ok": true,
+      "steps": [
+        "Work two numbers at a time",
+        "Use lcm(a, b) = a × b ÷ gcd(a, b)",
+        "Check with prime factorization"
+      ],
+      "value": "180"
+    }
+  },
+  {
+    "tool": "lcm",
+    "input": {
+      "numbers": [
+        "-4",
+        "6"
+      ]
+    },
+    "expect": {
+      "answer": "lcm(−4, 6) = 12",
+      "detail": "12 is the smallest positive integer that all of them divide.",
+      "ok": true,
+      "steps": [
+        "Simplify",
+        "Use lcm(a, b) = a × b ÷ gcd(a, b)",
+        "Check with prime factorization"
+      ],
+      "value": "12"
+    }
+  },
+  {
+    "tool": "lcm",
+    "input": {
+      "numbers": [
+        "7",
+        "7"
+      ]
+    },
+    "expect": {
+      "answer": "lcm(7, 7) = 7",
+      "detail": "7 is the smallest positive integer that all of them divide.",
+      "ok": true,
+      "steps": [
+        "Use lcm(a, b) = a × b ÷ gcd(a, b)",
+        "Check with prime factorization"
+      ],
+      "value": "7"
+    }
+  },
+  {
+    "tool": "lcm",
+    "input": {
+      "numbers": [
+        "999999999999999989",
+        "999999999999999877"
+      ]
+    },
+    "expect": {
+      "answer": "lcm(999999999999999989, 999999999999999877) = 999999999999999866000000000000001353",
+      "detail": "999999999999999866000000000000001353 is the smallest positive integer that all of them divide.",
+      "ok": true,
+      "steps": [
+        "Use lcm(a, b) = a × b ÷ gcd(a, b)"
+      ],
+      "value": "999999999999999866000000000000001353"
+    }
+  },
+  {
+    "tool": "lcm",
+    "input": {
+      "numbers": [
+        "0",
+        "5"
+      ]
+    },
+    "expect": {
+      "error": "The LCM is only defined for non-zero numbers: remove the 0."
+    }
+  },
+  {
+    "tool": "euclid",
+    "input": {
+      "a": "252",
+      "b": "198"
+    },
+    "expect": {
+      "answer": "gcd(252, 198) = 18",
+      "detail": "Found in 4 divisions.",
+      "ok": true,
+      "steps": [
+        "Divide, then divide the divisor by the remainder",
+        "Read off the GCD"
+      ],
+      "value": {
+        "gcd": "18",
+        "quotients": [
+          "1",
+          "3",
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  {
+    "tool": "euclid",
+    "input": {
+      "a": "414",
+      "b": "662"
+    },
+    "expect": {
+      "answer": "gcd(414, 662) = 2",
+      "detail": "Found in 5 divisions.",
+      "ok": true,
+      "steps": [
+        "Set up",
+        "Divide, then divide the divisor by the remainder",
+        "Read off the GCD"
+      ],
+      "value": {
+        "gcd": "2",
+        "quotients": [
+          "1",
+          "1",
+          "1",
+          "2",
+          "41"
+        ]
+      }
+    }
+  },
+  {
+    "tool": "euclid",
+    "input": {
+      "a": "-48",
+      "b": "18"
+    },
+    "expect": {
+      "answer": "gcd(−48, 18) = 6",
+      "detail": "Found in 3 divisions.",
+      "ok": true,
+      "steps": [
+        "Set up",
+        "Divide, then divide the divisor by the remainder",
+        "Read off the GCD"
+      ],
+      "value": {
+        "gcd": "6",
+        "quotients": [
+          "2",
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  {
+    "tool": "euclid",
+    "input": {
+      "a": "0",
+      "b": "7"
+    },
+    "expect": {
+      "answer": "gcd(0, 7) = 7",
+      "detail": "No division needed.",
+      "ok": true,
+      "steps": [
+        "Set up",
+        "Divide"
+      ],
+      "value": {
+        "gcd": "7",
+        "quotients": []
+      }
+    }
+  },
+  {
+    "tool": "euclid",
+    "input": {
+      "a": "12",
+      "b": "4"
+    },
+    "expect": {
+      "answer": "gcd(12, 4) = 4",
+      "detail": "Found in 1 division.",
+      "ok": true,
+      "steps": [
+        "Divide, then divide the divisor by the remainder",
+        "Read off the GCD"
+      ],
+      "value": {
+        "gcd": "4",
+        "quotients": [
+          "3"
+        ]
+      }
+    }
+  },
+  {
+    "tool": "euclid",
+    "input": {
+      "a": "0",
+      "b": "0"
+    },
+    "expect": {
+      "error": "gcd(0, 0) is undefined: enter at least one non-zero number."
+    }
+  },
+  {
+    "tool": "diophantine",
+    "input": {
+      "a": "252",
+      "b": "198",
+      "c": "18"
+    },
+    "expect": {
+      "answer": "x = 4 + 11k,  y = −5 − 14k",
+      "detail": "k is any integer. For k = 0: x = 4, y = −5.",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(252, 198)",
+        "Check that d divides c",
+        "Write 18 as a combination of 252 and 198 (back-substitution)",
+        "Multiply by c ÷ d = 1",
+        "Write every solution"
+      ],
+      "value": {
+        "d": "18",
+        "x0": "4",
+        "y0": "-5",
+        "dx": "11",
+        "dy": "-14"
+      }
+    }
+  },
+  {
+    "tool": "diophantine",
+    "input": {
+      "a": "6",
+      "b": "9",
+      "c": "20"
+    },
+    "expect": {
+      "answer": "No integer solutions",
+      "detail": "gcd(6, 9) = 3 does not divide 20.",
+      "ok": false,
+      "steps": [
+        "Find d = gcd(6, 9)",
+        "Check that d divides c"
+      ],
+      "value": null
+    }
+  },
+  {
+    "tool": "diophantine",
+    "input": {
+      "a": "-3",
+      "b": "5",
+      "c": "7"
+    },
+    "expect": {
+      "answer": "x = −14 + 5k,  y = −7 + 3k",
+      "detail": "k is any integer. For k = 0: x = −14, y = −7.",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(3, 5)",
+        "Check that d divides c",
+        "Write 1 as a combination of 3 and 5 (back-substitution)",
+        "Multiply by c ÷ d = 7",
+        "Write every solution"
+      ],
+      "value": {
+        "d": "1",
+        "x0": "-14",
+        "y0": "-7",
+        "dx": "5",
+        "dy": "3"
+      }
+    }
+  },
+  {
+    "tool": "diophantine",
+    "input": {
+      "a": "12",
+      "b": "-18",
+      "c": "-30"
+    },
+    "expect": {
+      "answer": "x = 5 − 3k,  y = 5 − 2k",
+      "detail": "k is any integer. For k = 0: x = 5, y = 5.",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(12, 18)",
+        "Check that d divides c",
+        "Write 6 as a combination of 12 and 18 (back-substitution)",
+        "Multiply by c ÷ d = −5",
+        "Write every solution"
+      ],
+      "value": {
+        "d": "6",
+        "x0": "5",
+        "y0": "5",
+        "dx": "-3",
+        "dy": "-2"
+      }
+    }
+  },
+  {
+    "tool": "diophantine",
+    "input": {
+      "a": "0",
+      "b": "5",
+      "c": "10"
+    },
+    "expect": {
+      "answer": "x = k,  y = 2",
+      "detail": "k is any integer. For k = 0: x = 0, y = 2.",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(0, 5)",
+        "Check that d divides c",
+        "Write 5 as a combination of 0 and 5 (back-substitution)",
+        "Multiply by c ÷ d = 2",
+        "Write every solution"
+      ],
+      "value": {
+        "d": "5",
+        "x0": "0",
+        "y0": "2",
+        "dx": "1",
+        "dy": "0"
+      }
+    }
+  },
+  {
+    "tool": "diophantine",
+    "input": {
+      "a": "14",
+      "b": "0",
+      "c": "28"
+    },
+    "expect": {
+      "answer": "x = 2,  y = −k",
+      "detail": "k is any integer. For k = 0: x = 2, y = 0.",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(14, 0)",
+        "Check that d divides c",
+        "Write 14 as a combination of 14 and 0 (back-substitution)",
+        "Multiply by c ÷ d = 2",
+        "Write every solution"
+      ],
+      "value": {
+        "d": "14",
+        "x0": "2",
+        "y0": "0",
+        "dx": "0",
+        "dy": "-1"
+      }
+    }
+  },
+  {
+    "tool": "diophantine",
+    "input": {
+      "a": "7",
+      "b": "7",
+      "c": "21"
+    },
+    "expect": {
+      "answer": "x = k,  y = 3 − k",
+      "detail": "k is any integer. For k = 0: x = 0, y = 3.",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(7, 7)",
+        "Check that d divides c",
+        "Write 7 as a combination of 7 and 7 (back-substitution)",
+        "Multiply by c ÷ d = 3",
+        "Write every solution"
+      ],
+      "value": {
+        "d": "7",
+        "x0": "0",
+        "y0": "3",
+        "dx": "1",
+        "dy": "-1"
+      }
+    }
+  },
+  {
+    "tool": "diophantine",
+    "input": {
+      "a": "0",
+      "b": "0",
+      "c": "5"
+    },
+    "expect": {
+      "error": "a and b can't both be 0."
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "3",
+      "b": "4",
+      "m": "7"
+    },
+    "expect": {
+      "answer": "x ≡ 6 (mod 7)",
+      "detail": "The only solution modulo 7.",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(3, 7)",
+        "Check that d divides b",
+        "Find the inverse of 3 modulo 7",
+        "Multiply both sides by the inverse",
+        "Check"
+      ],
+      "value": {
+        "d": "1",
+        "x0": "6",
+        "modulus": "7"
+      }
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "6",
+      "b": "9",
+      "m": "15"
+    },
+    "expect": {
+      "answer": "x ≡ 4 (mod 5)",
+      "detail": "3 solutions modulo 15: x ≡ 4, 9, 14",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(6, 15)",
+        "Check that d divides b",
+        "Divide a, b and m by d",
+        "Find the inverse of 2 modulo 5",
+        "Multiply both sides by the inverse",
+        "List the 3 solutions modulo 15",
+        "Check"
+      ],
+      "value": {
+        "d": "3",
+        "x0": "4",
+        "modulus": "5"
+      }
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "4",
+      "b": "6",
+      "m": "8"
+    },
+    "expect": {
+      "answer": "No solution",
+      "detail": "gcd(4, 8) = 4 does not divide 6.",
+      "ok": false,
+      "steps": [
+        "Find d = gcd(4, 8)",
+        "Check that d divides b"
+      ],
+      "value": null
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "-17",
+      "b": "33",
+      "m": "12"
+    },
+    "expect": {
+      "answer": "x ≡ 3 (mod 12)",
+      "detail": "The only solution modulo 12.",
+      "ok": true,
+      "steps": [
+        "Reduce a and b modulo m",
+        "Find d = gcd(7, 12)",
+        "Check that d divides b",
+        "Find the inverse of 7 modulo 12",
+        "Multiply both sides by the inverse",
+        "Check"
+      ],
+      "value": {
+        "d": "1",
+        "x0": "3",
+        "modulus": "12"
+      }
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "3",
+      "b": "6",
+      "m": "9"
+    },
+    "expect": {
+      "answer": "x ≡ 2 (mod 3)",
+      "detail": "3 solutions modulo 9: x ≡ 2, 5, 8",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(3, 9)",
+        "Check that d divides b",
+        "Divide a, b and m by d",
+        "Solve",
+        "List the 3 solutions modulo 9",
+        "Check"
+      ],
+      "value": {
+        "d": "3",
+        "x0": "2",
+        "modulus": "3"
+      }
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "0",
+      "b": "0",
+      "m": "5"
+    },
+    "expect": {
+      "answer": "Every integer x is a solution",
+      "detail": "All 5 residues 0, 1, …, 4 work.",
+      "ok": true,
+      "steps": [
+        "The x term vanishes"
+      ],
+      "value": {
+        "d": "5",
+        "x0": "0",
+        "modulus": "1"
+      }
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "10",
+      "b": "3",
+      "m": "5"
+    },
+    "expect": {
+      "answer": "No solution",
+      "detail": "The left side is always 0 (mod 5).",
+      "ok": false,
+      "steps": [
+        "Reduce a and b modulo m",
+        "The x term vanishes"
+      ],
+      "value": null
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "2",
+      "b": "0",
+      "m": "200"
+    },
+    "expect": {
+      "answer": "x ≡ 0 (mod 100)",
+      "detail": "2 solutions modulo 200: x ≡ 0, 100",
+      "ok": true,
+      "steps": [
+        "Find d = gcd(2, 200)",
+        "Check that d divides b",
+        "Divide a, b and m by d",
+        "Solve",
+        "List the 2 solutions modulo 200",
+        "Check"
+      ],
+      "value": {
+        "d": "2",
+        "x0": "0",
+        "modulus": "100"
+      }
+    }
+  },
+  {
+    "tool": "congruence",
+    "input": {
+      "a": "1",
+      "b": "1",
+      "m": "1"
+    },
+    "expect": {
+      "error": "The modulus m must be 2 or more."
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "upc",
+      "code": "79357343104?"
+    },
+    "expect": {
+      "answer": "Missing digit: 2",
+      "detail": "Full UPC-A: 793573431042",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the linear congruence",
+        "Solve for x",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "2"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "upc",
+      "code": "041331021641"
+    },
+    "expect": {
+      "answer": "Not a valid UPC-A",
+      "detail": "The check digit should be 7.",
+      "ok": false,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the values",
+        "Check the total"
+      ],
+      "value": {
+        "valid": false,
+        "digit": "7"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "upc",
+      "code": "0360002914?2"
+    },
+    "expect": {
+      "answer": "Missing digit: 5",
+      "detail": "Full UPC-A: 036000291452",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the linear congruence",
+        "Solve for x",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "5"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn10",
+      "code": "0-07-288008-?"
+    },
+    "expect": {
+      "answer": "Missing digit: 2",
+      "detail": "Full ISBN-10: 0072880082",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the linear congruence",
+        "Solve for x",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "2"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn10",
+      "code": "0-07-288?08-2"
+    },
+    "expect": {
+      "answer": "Missing digit: 0",
+      "detail": "Full ISBN-10: 0072880082",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the linear congruence",
+        "Solve for x",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "0"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn10",
+      "code": "0-07-288008-2"
+    },
+    "expect": {
+      "answer": "Valid ISBN-10",
+      "detail": "209 ≡ 0 (mod 11)",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the values",
+        "Check the total"
+      ],
+      "value": {
+        "valid": true,
+        "digit": null
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn10",
+      "code": "0-306-40615-?"
+    },
+    "expect": {
+      "answer": "Missing digit: 2",
+      "detail": "Full ISBN-10: 0306406152",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the linear congruence",
+        "Solve for x",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "2"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn10",
+      "code": "155404295X"
+    },
+    "expect": {
+      "answer": "Valid ISBN-10",
+      "detail": "297 ≡ 0 (mod 11)",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the values",
+        "Check the total"
+      ],
+      "value": {
+        "valid": true,
+        "digit": null
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn10",
+      "code": "1?5404295X"
+    },
+    "expect": {
+      "answer": "Missing digit: 5",
+      "detail": "Full ISBN-10: 155404295X",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the linear congruence",
+        "Solve for x",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "5"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn13",
+      "code": "978-0-306-40615-7"
+    },
+    "expect": {
+      "answer": "Valid ISBN-13",
+      "detail": "100 ≡ 0 (mod 10)",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the values",
+        "Check the total"
+      ],
+      "value": {
+        "valid": true,
+        "digit": null
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn13",
+      "code": "978-0-306-4?615-7"
+    },
+    "expect": {
+      "answer": "Missing digit: 0",
+      "detail": "Full ISBN-13: 9780306406157",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the linear congruence",
+        "Solve for x",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "0"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "card",
+      "code": "7992739871?"
+    },
+    "expect": {
+      "answer": "Missing digit: 3",
+      "detail": "Full credit card number: 79927398713",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the linear congruence",
+        "Solve for x",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "3"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "card",
+      "code": "4111 1111 1111 1111"
+    },
+    "expect": {
+      "answer": "Valid credit card number",
+      "detail": "30 ≡ 0 (mod 10)",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the values",
+        "Check the total"
+      ],
+      "value": {
+        "valid": true,
+        "digit": null
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "card",
+      "code": "4111 1111 1111 1112"
+    },
+    "expect": {
+      "answer": "Not a valid credit card number",
+      "detail": "The check digit should be 1.",
+      "ok": false,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the values",
+        "Check the total"
+      ],
+      "value": {
+        "valid": false,
+        "digit": "1"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "card",
+      "code": "4111 1111 1111 11?1"
+    },
+    "expect": {
+      "answer": "Missing digit: 1",
+      "detail": "Full credit card number: 4111111111111111",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the congruence",
+        "Solve for x, one case at a time",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "1"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "card",
+      "code": "79927?98713"
+    },
+    "expect": {
+      "answer": "Missing digit: 3",
+      "detail": "Full credit card number: 79927398713",
+      "ok": true,
+      "steps": [
+        "Write the check-digit rule",
+        "Add up the known values",
+        "Set up the congruence",
+        "Solve for x, one case at a time",
+        "Answer"
+      ],
+      "value": {
+        "valid": true,
+        "digit": "3"
+      }
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "upc",
+      "code": "1234"
+    },
+    "expect": {
+      "error": "A UPC-A has 12 digits; you entered 4."
+    }
+  },
+  {
+    "tool": "check",
+    "input": {
+      "kind": "isbn13",
+      "code": "97?-0-306-4?615-7"
+    },
+    "expect": {
+      "error": "Only one digit can be missing: use a single ?."
+    }
+  }
+]
